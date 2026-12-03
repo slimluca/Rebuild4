@@ -518,8 +518,7 @@ export function HomeCategoryRail() {
     <section className="smart-rails home-category-rail">
       <div className="rail-head">
         <div>
-          <p className="eyebrow">Categorie live</p>
-          <h2>Trova il tuo stile live</h2>
+          <h2>Categorie webcam in diretta</h2>
         </div>
         <Link className="text-link" href="/modelle-webcam/">
           Tutte le categorie
@@ -710,7 +709,7 @@ export function CategoryDiscovery({ category, models, track }: { category: Model
 
       <CategoryChips activeSlug={category.slug} slugs={category.related} />
 
-      <section className="category-results">
+      <section className="category-results" id={category.slug === "modelle-webcam" ? "online" : undefined}>
         <div className="discovery-head">
           <div>
             <h2>{hasModels ? "Profili disponibili" : "Disponibilità limitata"}</h2>
