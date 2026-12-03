@@ -111,7 +111,9 @@ export default async function DynamicPage({ params }: PageProps) {
           <JsonLd
             data={breadcrumbSchema([
               { name: "Home", path: "/" },
-              { name: "Modelle webcam online", path: "/modelle-webcam/" },
+              ...(category.canonicalPath === "/modelle-webcam/"
+                ? []
+                : [{ name: "Modelle webcam online", path: "/modelle-webcam/" }]),
               { name: category.title, path: category.canonicalPath },
             ])}
           />
