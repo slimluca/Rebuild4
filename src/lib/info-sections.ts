@@ -48,17 +48,30 @@ export const categoryInfoSections: Record<string, InfoSectionContent> = {
       { href: "/modelle-popolari/", label: "Popolari" },
     ],
   },
-  "modelle-hd": {
-    heading: "Cosa aspettarsi dalle modelle webcam HD",
+  "modelle-webcam": {
+    heading: "Come leggere l’elenco delle stanze webcam",
     paragraphs: [
-      "La sezione HD raccoglie le stanze che indicano una trasmissione ad alta definizione. È utile se vuoi dare priorità alla nitidezza dell’anteprima, alla leggibilità dell’inquadratura e a una resa più adatta agli schermi grandi. Il badge HD descrive la qualità segnalata in quel momento e non esprime un giudizio sulla modella o sulla stanza. Prima di entrare puoi confrontare più anteprime e scegliere quella che appare più stabile sul tuo dispositivo.",
-      "La qualità percepita dipende anche dalla tua connessione, dallo schermo e dalle condizioni della sessione. Una stanza può modificare risoluzione o stato mentre è aperta, quindi il risultato visto nell’anteprima può cambiare. Se in quel momento sono disponibili poche trasmissioni HD, la pagina resta breve invece di includere stanze prive dell’indicazione richiesta. Puoi controllare il badge, lo stato e il nome della stanza prima di aprirla.",
-      "Per ampliare la scelta puoi passare alle nuove modelle, alle modelle italiane o al centro di tutte le stanze online. Se cerchi uno stile preciso, i controlli presenti nella pagina principale permettono di raggiungere altre categorie senza costruire combinazioni difficili da seguire. Tutte le stanze sono destinate a un pubblico adulto. Su mobile le anteprime mantengono proporzioni regolari e i collegamenti principali restano facili da usare con il tocco.",
+      "Le anteprime danno un’idea di ciò che è disponibile al momento della visita. Tra il caricamento della pagina e l’apertura della stanza, una diretta può terminare o passare a un altro stato. Se il collegamento ti riporta all’elenco, aggiorna la pagina e scegli tra le stanze ancora disponibili.",
+      "Controlla le indicazioni sulla scheda prima di seguire il collegamento. La qualità HD riguarda la trasmissione, mentre la lingua dipende dalle informazioni pubblicate nella stanza. La categoria Nuove raccoglie i profili contrassegnati come recenti dalla piattaforma.",
+      "La stanza si apre sulla piattaforma esterna, che gestisce account, condizioni d’accesso ed eventuali costi. Prima di registrarti o condividere dati personali, controlla il dominio, le condizioni del servizio e le impostazioni di privacy.",
     ],
     links: [
-      { href: "/modelle-webcam/#online", label: "Online ora" },
-      { href: "/nuove-modelle-webcam/", label: "Nuove modelle" },
-      { href: "/modelle-italiane/", label: "Italiane" },
+      { href: "/modelle-hd/", label: "Stanze webcam HD" },
+      { href: "/nuove-modelle-webcam/", label: "Nuove modelle webcam" },
+      { href: "/modelle-italiane/", label: "Stanze in italiano" },
+    ],
+  },
+  "modelle-hd": {
+    heading: "Qualità HD, connessione e riproduzione",
+    paragraphs: [
+      "La selezione si basa sull’indicazione HD fornita dalla piattaforma. L’immagine nella scheda è un’anteprima: per valutare nitidezza e fluidità, controlla la riproduzione dopo aver aperto la stanza. L’inquadratura e l’illuminazione possono cambiare durante la diretta.",
+      "Se il video si blocca o appare sfocato, controlla che la connessione sia stabile e chiudi eventuali download in corso. Se il lettore offre un selettore di qualità, prova una risoluzione inferiore per ridurre le interruzioni. Il risultato dipende anche dalle impostazioni del dispositivo e dalla connessione della stanza.",
+      "Lo stato della diretta può cambiare mentre consulti l’elenco. Quando la stanza non è più disponibile, puoi tornare alla selezione HD o sfogliare l’elenco generale, che comprende anche le dirette senza indicazione di alta definizione.",
+    ],
+    links: [
+      { href: "/modelle-webcam/#online", label: "Tutte le stanze online" },
+      { href: "/nuove-modelle-webcam/", label: "Nuove modelle webcam" },
+      { href: "/modelle-italiane/", label: "Stanze in italiano" },
     ],
   },
   "nuove-modelle-webcam": {
