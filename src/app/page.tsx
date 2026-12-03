@@ -15,14 +15,14 @@ import { homeInfoSection } from "@/lib/info-sections";
 import { breadcrumbSchema, getLiveModels, getVisitorGeoFromHeaders } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Modelle webcam live online con profili e categorie",
-  description: "Scopri modelle webcam online con anteprime live, profili HD, nuove camgirl e categorie aggiornate per trovare stanze disponibili in modo rapido e discreto.",
-  alternates: { canonical: "https://modellewebcam.com" },
+  title: "Modelle Webcam: directory italiana di stanze live",
+  description: "Entra nella directory italiana di Modelle Webcam. Trova le categorie disponibili, scopri come scegliere una stanza e consulta le guide per creator.",
+  alternates: { canonical: "https://modellewebcam.com/" },
   other: { rating: "adult" },
   openGraph: {
-    title: "Modelle webcam live online con profili e categorie",
-    description: "Scopri modelle webcam online con anteprime live, profili HD, nuove camgirl e categorie aggiornate per trovare stanze disponibili in modo rapido e discreto.",
-    url: "https://modellewebcam.com",
+    title: "Modelle Webcam: directory italiana di stanze live",
+    description: "Entra nella directory italiana di Modelle Webcam. Trova le categorie disponibili, scopri come scegliere una stanza e consulta le guide per creator.",
+    url: "https://modellewebcam.com/",
     siteName: "Modelle Webcam",
     locale: "it_IT",
     type: "website",

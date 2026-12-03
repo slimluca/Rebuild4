@@ -286,7 +286,7 @@ export function Hero() {
           <Image src="/images/modelle-webcam-hero.jpg" alt="" fill priority sizes="(max-width: 980px) 92vw, 46vw" />
           <span className="live-badge">Modelle Webcam</span>
         </div>
-        <div className="orbit-card mini top">18+ verificato</div>
+        <div className="orbit-card mini top">Riservato ai maggiorenni</div>
         <div className="orbit-card mini bottom">Studio pronto</div>
       </div>
       <div className="hero-copy">
@@ -335,11 +335,12 @@ function modelStatusLabel(model: LiveModel): string {
   return "Live";
 }
 
-function modelHref(model: LiveModel, track: string): string {
+function modelHref(model: LiveModel, track: string, categorySlug?: string): string {
   const modelParam = model.performerId ?? model.id;
   const params = new URLSearchParams();
   if (model.provider) params.set("provider", model.provider);
   params.set("track", track);
+  if (categorySlug) params.set("category", categorySlug);
   if (model.provider === "chaturbate") {
     params.set("username", modelParam);
   } else {
@@ -348,12 +349,22 @@ function modelHref(model: LiveModel, track: string): string {
   return `/go/model?${params.toString()}`;
 }
 
-export function ModelTile({ model, priority = false, track }: { model: LiveModel; priority?: boolean; track: string }) {
+export function ModelTile({
+  model,
+  priority = false,
+  track,
+  categorySlug,
+}: {
+  model: LiveModel;
+  priority?: boolean;
+  track: string;
+  categorySlug?: string;
+}) {
   const image = getModelImage(model);
   if (!image) return null;
 
   return (
-    <Link className="model-card real" href={modelHref(model, track)} prefetch={false}>
+    <Link className="model-card real" href={modelHref(model, track, categorySlug)} prefetch={false}>
       <span className="model-visual">
         <ModelCardImage src={image} name={model.name} priority={priority} />
       </span>
@@ -384,7 +395,9 @@ export function ModelDiscovery({
   showCategories?: boolean;
 }) {
   const targetCount = 20;
-  const visibleModels = models.filter((model) => Boolean(getModelImage(model))).slice(0, targetCount);
+  const modelsWithImages = models.filter((model) => Boolean(getModelImage(model)));
+  const visibleModels = modelsWithImages.slice(0, targetCount);
+  const moreModels = page ? modelsWithImages.slice(targetCount) : [];
   const hasLiveFeed = visibleModels.length > 0;
   const shellItems = hasLiveFeed ? [] : discoveryShellItems;
 
@@ -395,27 +408,16 @@ export function ModelDiscovery({
           <p className="eyebrow">Scoperta live</p>
           <h2>{page ? "Sfoglia modelle webcam online" : "Modelle live subito in evidenza"}</h2>
         </div>
-        <Link className="text-link" href="/modelle-webcam/">
-          Apri la pagina modelle
-        </Link>
+        {!page ? (
+          <Link className="text-link" href="/modelle-webcam/">
+            Tutte le modelle webcam
+          </Link>
+        ) : null}
       </div>
       {showCategories ? <CategoryGroupPanel compact /> : <FilterBar compact={compact} />}
       <div className={hasLiveFeed ? "model-grid" : "model-grid empty-shell"} data-nosnippet>
         {visibleModels.map((model, index) => (
-          <Link className="model-card real" href={modelHref(model, track)} prefetch={false} key={model.id}>
-            <span className="model-visual">
-              <ModelCardImage src={getModelImage(model) as string} name={model.name} priority={index < 4} />
-            </span>
-            <span className="model-badges">
-              <span>{modelStatusLabel(model)}</span>
-              {model.isHd ? <span>HD</span> : null}
-              {model.isNew ? <span>Nuova</span> : null}
-            </span>
-            <span className="model-summary">
-              <strong>{model.name}</strong>
-              <small>{modelMeta(model)}</small>
-            </span>
-          </Link>
+          <ModelTile model={model} priority={index < 4} track={track} key={model.id} />
         ))}
         {shellItems.map((label, index) => (
           <DiscoveryShellItem key={label} label={label} index={index} />
@@ -425,21 +427,22 @@ export function ModelDiscovery({
             <span>Disponibilità live</span>
             <h3>Profili live non disponibili ora</h3>
             <p>
-              La piattaforma non riempie la griglia con profili casuali. Quando sono disponibili
-              modelle webcam coerenti, la discovery torna popolata con risultati reali.
+              La disponibilità cambia durante la giornata. Puoi controllare la selezione HD
+              oppure tornare più tardi.
             </p>
-            <Link className="btn btn-primary" href={`/go/live?track=${track}`} prefetch={false}>
-              Apri area live
+            <Link className="btn btn-primary" href="/modelle-hd/">
+              Sfoglia la selezione HD
             </Link>
           </div>
         ) : null}
       </div>
-      {page ? (
-        <div className="show-more-row">
-          <Link className="btn btn-secondary" href={`/go/live?track=${track}`} prefetch={false}>
-            Mostra altre modelle
-          </Link>
-        </div>
+      {moreModels.length > 0 ? (
+        <details className="show-more-row">
+          <summary className="btn btn-secondary">Mostra altre {moreModels.length} stanze</summary>
+          <div className="model-grid" data-nosnippet>
+            {moreModels.map((model) => <ModelTile model={model} track={track} key={model.id} />)}
+          </div>
+        </details>
       ) : null}
     </section>
   );
@@ -709,7 +712,7 @@ export function CategoryDiscovery({ category, models, track }: { category: Model
 
       <CategoryChips activeSlug={category.slug} slugs={category.related} />
 
-      <section className="category-results" id={category.slug === "modelle-webcam" ? "online" : undefined}>
+      <section className="category-results">
         <div className="discovery-head">
           <div>
             <h2>{hasModels ? "Profili disponibili" : "Disponibilità limitata"}</h2>
@@ -729,7 +732,13 @@ export function CategoryDiscovery({ category, models, track }: { category: Model
         {hasModels ? (
           <div className="model-grid category-grid" data-nosnippet>
             {visibleModels.map((model, index) => (
-              <ModelTile model={model} priority={index < 4} track={track} key={model.id} />
+              <ModelTile
+                model={model}
+                priority={index < 4}
+                track={track}
+                categorySlug={category.slug}
+                key={model.id}
+              />
             ))}
           </div>
         ) : (

@@ -10,28 +10,33 @@ export type InfoSectionContent = {
 };
 
 export const homeInfoSection: InfoSectionContent = {
-  heading: "Scegli tra le modelle cam online disponibili",
+  heading: "Directory delle stanze webcam e guide per creator",
   paragraphs: [
-    "La homepage mostra una selezione di stanze disponibili e offre accessi chiari alle categorie principali. Le anteprime aiutano a capire a colpo d’occhio lo stile della stanza, mentre i badge visibili indicano lo stato corrente e l’eventuale qualità HD. Prima di aprire una stanza puoi quindi confrontare più opzioni senza dover consultare lunghe descrizioni. I risultati cambiano durante la giornata perché ogni modella decide quando iniziare o terminare la propria sessione.",
-    "Se vuoi una scelta ampia, la pagina Modelle webcam riunisce le stanze attive e i filtri di scoperta. Le sezioni HD e Nuove modelle sono utili quando preferisci partire dalla qualità dell’immagine o dai profili comparsi più di recente. Italiane, Tattoo e Prosperose mantengono invece un criterio specifico e facilmente riconoscibile. Una categoria può avere più o meno risultati a seconda del momento, perciò una griglia breve indica semplicemente che in quel momento ci sono meno stanze corrispondenti.",
-    "Aprendo una scheda lasci il sito attraverso un collegamento protetto e raggiungi la stanza corrente. Controlla sempre l’anteprima, lo stato e gli indicatori disponibili prima di entrare, perché una sessione può passare dalla modalità pubblica a quella privata o chiudersi. Le aree live sono riservate a persone maggiorenni. Su telefono, tablet e desktop puoi tornare alle categorie principali in pochi passaggi e usare i filtri secondari come strumenti di scoperta senza creare combinazioni difficili da gestire.",
+    "Modelle Webcam è una directory in italiano dedicata a un pubblico adulto. La homepage offre un primo sguardo alle stanze disponibili. L’elenco generale mostra più risultati e raggruppa i collegamenti per qualità video, novità, lingua e altri criteri dichiarati dalla piattaforma.",
+    "Se vuoi partire dalla qualità video, apri la selezione HD. La pagina Nuove raccoglie i profili indicati come recenti, mentre la selezione Italiane consulta il paese o la lingua dichiarati nella stanza. Controlla l’indicazione sulla scheda prima di aprire la diretta, perché lo stato della stanza può cambiare.",
+    "Se ti interessa trasmettere, il percorso creator spiega come preparare il profilo, l’attrezzatura e le impostazioni di privacy. Puoi iniziare dalla guida introduttiva e consultare gli approfondimenti prima di decidere se aprire un account sulla piattaforma esterna.",
   ],
   links: [
-    { href: "/modelle-webcam/", label: "Modelle webcam" },
-    { href: "/modelle-hd/", label: "HD" },
-    { href: "/nuove-modelle-webcam/", label: "Nuove modelle" },
-    { href: "/modelle-italiane/", label: "Italiane" },
+    { href: "/modelle-webcam/", label: "Elenco delle stanze webcam" },
+    { href: "/modelle-hd/", label: "Stanze webcam HD" },
+    { href: "/nuove-modelle-webcam/", label: "Nuove modelle webcam" },
+    { href: "/modelle-italiane/", label: "Stanze che indicano l’italiano" },
+    { href: "/diventare-webcam-model/", label: "Guida per diventare webcam model" },
   ],
 };
 
 export const webcamHubInfoSection: InfoSectionContent = {
-  heading: "Come scegliere una stanza tra le modelle webcam online",
+  heading: "Come leggere l’elenco delle stanze webcam",
   paragraphs: [
-    "Questa pagina è il punto centrale per esplorare le modelle webcam online. Le stanze correnti compaiono vicino all’inizio della pagina, così puoi confrontare subito anteprima, stato e qualità visibile. Il nome della stanza e i badge servono a orientarti prima del clic. Non rappresentano una recensione e non anticipano ciò che accadrà durante la sessione. Poiché le presenze cambiano in tempo reale, una modella vista in una visita precedente potrebbe non essere disponibile più tardi.",
-    "I collegamenti principali portano alle selezioni HD, Nuove modelle, Tattoo, Prosperose e Italiane. I controlli raggruppati permettono anche di esplorare preferenze secondarie come Bionde, Brune, Mature, Curvy, Cosplay o Gaming. Questi controlli aprono una singola selezione alla volta e non generano combinazioni o pagine aggiuntive. Se una categoria contiene poche stanze, vengono mostrate soltanto quelle coerenti, evitando di confondere la scelta con risultati casuali.",
-    "Prima di aprire una stanza osserva l’anteprima e gli indicatori disponibili. HD riguarda la qualità dichiarata della trasmissione, Nuova segnala un profilo recente e lo stato indica se la sessione è pubblica, privata o di gruppo. Queste condizioni possono cambiare rapidamente. Per esplorare alternative puoi tornare ai controlli senza perdere il punto della pagina. L’area è riservata esclusivamente agli adulti e mantiene una navigazione compatta anche su schermi piccoli.",
+    "Le anteprime danno un’idea di ciò che è disponibile al momento della visita. Tra il caricamento della pagina e l’apertura della stanza, una diretta può terminare o passare a un altro stato. Se il collegamento ti riporta all’elenco, aggiorna la pagina e scegli tra le stanze ancora disponibili.",
+    "Controlla le indicazioni sulla scheda prima di seguire il collegamento. La qualità HD riguarda la trasmissione, mentre la lingua dipende dalle informazioni pubblicate nella stanza. La categoria Nuove raccoglie i profili contrassegnati come recenti dalla piattaforma.",
+    "La stanza si apre sulla piattaforma esterna, che gestisce account, condizioni d’accesso ed eventuali costi. Prima di registrarti o condividere dati personali, controlla il dominio, le condizioni del servizio e le impostazioni di privacy.",
   ],
-  links: homeInfoSection.links,
+  links: [
+    { href: "/modelle-hd/", label: "Stanze webcam HD" },
+    { href: "/nuove-modelle-webcam/", label: "Nuove modelle webcam" },
+    { href: "/modelle-italiane/", label: "Stanze in italiano" },
+  ],
 };
 
 export const categoryInfoSections: Record<string, InfoSectionContent> = {
@@ -46,19 +51,6 @@ export const categoryInfoSections: Record<string, InfoSectionContent> = {
       { href: "/modelle-hd/", label: "Modelle HD" },
       { href: "/nuove-modelle-webcam/", label: "Nuove modelle" },
       { href: "/modelle-popolari/", label: "Popolari" },
-    ],
-  },
-  "modelle-webcam": {
-    heading: "Come leggere l’elenco delle stanze webcam",
-    paragraphs: [
-      "Le anteprime danno un’idea di ciò che è disponibile al momento della visita. Tra il caricamento della pagina e l’apertura della stanza, una diretta può terminare o passare a un altro stato. Se il collegamento ti riporta all’elenco, aggiorna la pagina e scegli tra le stanze ancora disponibili.",
-      "Controlla le indicazioni sulla scheda prima di seguire il collegamento. La qualità HD riguarda la trasmissione, mentre la lingua dipende dalle informazioni pubblicate nella stanza. La categoria Nuove raccoglie i profili contrassegnati come recenti dalla piattaforma.",
-      "La stanza si apre sulla piattaforma esterna, che gestisce account, condizioni d’accesso ed eventuali costi. Prima di registrarti o condividere dati personali, controlla il dominio, le condizioni del servizio e le impostazioni di privacy.",
-    ],
-    links: [
-      { href: "/modelle-hd/", label: "Stanze webcam HD" },
-      { href: "/nuove-modelle-webcam/", label: "Nuove modelle webcam" },
-      { href: "/modelle-italiane/", label: "Stanze in italiano" },
     ],
   },
   "modelle-hd": {

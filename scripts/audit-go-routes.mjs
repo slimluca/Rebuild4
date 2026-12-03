@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
 
 const baseUrl = process.env.AUDIT_BASE_URL || "http://127.0.0.1:3100";
-const base = new URL(baseUrl);
+const canonicalOrigin = "https://modellewebcam.com";
 
-async function redirect(path, expectedTrack, allowLocalFallback = false) {
+async function redirect(path, expectedTrack, allowHubFallback = false) {
   const response = await fetch(new URL(path, baseUrl), { redirect: "manual" });
   assert(response.status >= 300 && response.status < 400, `${path} should redirect`);
   assert.match(response.headers.get("x-robots-tag") || "", /noindex/i, `${path} must be noindex`);
@@ -11,12 +11,10 @@ async function redirect(path, expectedTrack, allowLocalFallback = false) {
   const location = response.headers.get("location");
   assert(location, `${path} is missing a redirect location`);
   const destination = new URL(location, baseUrl);
-  const isEquivalentLoopbackOrigin =
-    ["localhost", "127.0.0.1"].includes(destination.hostname) && destination.port === base.port;
-  if (allowLocalFallback && (destination.origin === base.origin || isEquivalentLoopbackOrigin)) {
+  if (allowHubFallback && destination.origin === canonicalOrigin) {
     assert.equal(destination.pathname, "/modelle-webcam/");
-    assert.equal(destination.search, "", `${path} local fallback must not contain query parameters`);
-    assert.equal(destination.hash, "", `${path} local fallback must not contain a fragment`);
+    assert.equal(destination.search, "", `${path} hub fallback must not contain query parameters`);
+    assert.equal(destination.hash, "", `${path} hub fallback must not contain a fragment`);
     return { destination, outbound: false };
   }
   assert.equal(destination.searchParams.get("source"), "modellewebcam", `${path} is missing source`);

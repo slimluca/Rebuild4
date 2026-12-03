@@ -12,15 +12,18 @@ import {
 import { webcamHubInfoSection } from "@/lib/info-sections";
 import { breadcrumbSchema, getLiveModels, getVisitorGeoFromHeaders, siteUrl } from "@/lib/site";
 
+const title = "Modelle webcam online: stanze live e categorie";
+const description =
+  "Sfoglia le stanze webcam online e controlla le anteprime disponibili. Esplora le selezioni HD, i nuovi profili e le stanze che indicano la lingua italiana.";
+
 export const metadata: Metadata = {
-  title: "Modelle webcam online con profili live e categorie",
-  description:
-    "Sfoglia modelle webcam online con anteprime live, profili HD, nuove modelle, categorie popolari e filtri utili per trovare stanze disponibili.",
+  title,
+  description,
   alternates: { canonical: `${siteUrl}/modelle-webcam/` },
   other: { rating: "adult" },
   openGraph: {
-    title: "Modelle webcam online con profili live e categorie",
-    description: "Sfoglia modelle webcam online con anteprime live, profili HD, nuove modelle, categorie popolari e filtri utili per trovare stanze disponibili.",
+    title,
+    description,
     url: `${siteUrl}/modelle-webcam/`,
     siteName: "Modelle Webcam",
     locale: "it_IT",
@@ -47,8 +50,8 @@ export default async function ModelleWebcamPage() {
             <p className="eyebrow">Profili live</p>
             <h1>Modelle webcam online</h1>
           </div>
-          <Link className="btn btn-primary" href="/go/live?track=mw_hub" prefetch={false}>
-            Guarda modelle online
+          <Link className="btn btn-primary" href="#online">
+            Vedi le stanze online
           </Link>
         </section>
         <ModelDiscovery models={models} track="mw_hub" page showCategories />
