@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { siteUrl } from "@/lib/site";
 import { getModelRedirectUrl, getVisitorGeoFromHeaders } from "@/lib/models";
 import { isTrackValue, withAttribution, withChaturbateAttribution } from "@/lib/affiliate-attribution.mjs";
 
@@ -8,7 +9,7 @@ export async function GET(request: Request) {
   const username = url.searchParams.get("username");
   const performerId = username ?? url.searchParams.get("performerId") ?? url.searchParams.get("id");
   const track = url.searchParams.get("track");
-  const fallback = new URL("/modelle-webcam/", request.url);
+  const fallback = new URL("/modelle-webcam/", siteUrl);
   const visitorGeo = getVisitorGeoFromHeaders(request.headers);
   const feedDestination = performerId
     ? await getModelRedirectUrl(performerId, visitorGeo.country, visitorGeo.region, {
