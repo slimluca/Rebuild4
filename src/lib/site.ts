@@ -176,7 +176,16 @@ export const guidePages: Record<string, GuidePage> = {
         points: ["Limiti scritti", "Orari sostenibili", "Canali separati", "Diritto di fermarsi"],
       },
     ],
-    faqs: globalFaqs.slice(0, 6),
+    faqs: [
+      {
+        question: "Quali controlli conviene fare prima di registrarsi?",
+        answer: "Verifica di avere uno spazio privato, un indirizzo email dedicato e tempo per leggere le condizioni della piattaforma. Prepara anche un elenco dei limiti che vuoi rispettare durante le sessioni.",
+      },
+      {
+        question: "Come faccio una prova prima della prima diretta?",
+        answer: "Registra un breve video in locale e rivedilo per controllare audio, luce e sfondo. Cerca nomi, documenti e riflessi che potrebbero renderti riconoscibile.",
+      },
+    ],
   },
   "diventare-camgirl": {
     slug: "diventare-camgirl",
@@ -240,7 +249,16 @@ export const guidePages: Record<string, GuidePage> = {
         points: ["Obiettivi prudenti", "Note operative", "Una modifica alla volta", "Possibilità di fermarsi"],
       },
     ],
-    faqs: globalFaqs.slice(0, 4),
+    faqs: [
+      {
+        question: "Cosa posso scrivere nella bio da camgirl?",
+        answer: "Indica il nome d’arte, la lingua in cui comunichi e gli eventuali orari che vuoi rendere pubblici. Lascia fuori cognome, luoghi abituali e contatti personali.",
+      },
+      {
+        question: "Come organizzo le prime settimane?",
+        answer: "Prova fasce orarie sostenibili e prendi nota del tempo necessario per preparare e chiudere ogni sessione. Usa le note per adattare il ritmo e le impostazioni di moderazione.",
+      },
+    ],
   },
   "lavorare-in-webcam": {
     slug: "lavorare-in-webcam",
@@ -302,7 +320,16 @@ export const guidePages: Record<string, GuidePage> = {
         points: ["Trasmissione chiusa", "Account disconnessi", "File protetti", "Spazio ripristinato"],
       },
     ],
-    faqs: [globalFaqs[1], globalFaqs[2], globalFaqs[5]],
+    faqs: [
+      {
+        question: "Come scelgo uno spazio da usare in casa?",
+        answer: "Scegli una stanza con accesso controllabile. Verifica che la porta, le finestre, i riflessi e i rumori di fondo non rivelino dettagli su chi vive con te.",
+      },
+      {
+        question: "Quanto tempo va messo in conto oltre alla diretta?",
+        answer: "Misura quanto impieghi per preparare la stanza, controllare la connessione, gestire la moderazione e chiudere la sessione. Includi questi tempi quando pianifichi gli orari.",
+      },
+    ],
   },
   "guadagni-webcam-model": {
     slug: "guadagni-webcam-model",
@@ -364,7 +391,16 @@ export const guidePages: Record<string, GuidePage> = {
         points: ["Periodi completi", "Importi ricevuti", "Tempo totale", "Scelta reversibile"],
       },
     ],
-    faqs: [globalFaqs[2], globalFaqs[5], globalFaqs[7]],
+    faqs: [
+      {
+        question: "Come confronto due mesi di entrate?",
+        answer: "Usa gli stessi criteri per entrambi i mesi. Annota importi ricevuti, costi e ore complessive, distinguendo il tempo online da quello dedicato alla preparazione.",
+      },
+      {
+        question: "Quali dati conviene conservare sui pagamenti?",
+        answer: "Conserva i rendiconti della piattaforma e le ricevute dei costi sostenuti. Chiedi a un professionista qualificato quali documenti servono per la tua situazione.",
+      },
+    ],
   },
   "privacy-webcam-model": {
     slug: "privacy-webcam-model",
@@ -425,7 +461,16 @@ export const guidePages: Record<string, GuidePage> = {
         points: ["Controllo ripetuto", "Camera ricontrollata", "Notifiche nascoste", "Avvio rimandabile"],
       },
     ],
-    faqs: [globalFaqs[4], globalFaqs[6], globalFaqs[0]],
+    faqs: [
+      {
+        question: "Quali dettagli dello sfondo devo controllare?",
+        answer: "Guarda anche specchi, finestre e schermi. Verifica che inquadratura e riflessi non mostrino posta, fotografie, indirizzi o luoghi riconoscibili.",
+      },
+      {
+        question: "Come separo il recupero dell’account da quello personale?",
+        answer: "Usa un indirizzo dedicato, una password unica e, dove disponibile, l’autenticazione a due fattori. Custodisci eventuali codici di recupero in un posto sicuro.",
+      },
+    ],
   },
   "attrezzatura-webcam-model": {
     slug: "attrezzatura-webcam-model",
@@ -487,7 +532,16 @@ export const guidePages: Record<string, GuidePage> = {
         points: ["Problema identificato", "Budget definito", "Prova singola", "Garanzie conservate"],
       },
     ],
-    faqs: [globalFaqs[3], globalFaqs[1], globalFaqs[4]],
+    faqs: [
+      {
+        question: "Cosa testo prima di comprare una camera nuova?",
+        answer: "Registra una prova con la camera che hai già. Guarda il risultato a schermo intero e controlla se il problema viene da luce, messa a fuoco, audio o connessione prima di scegliere cosa aggiornare.",
+      },
+      {
+        question: "Come controllo se la connessione regge una diretta?",
+        answer: "Fai più prove di upload nella fascia oraria in cui pensi di trasmettere e controlla eventuali cali durante una sessione di test. Usa le impostazioni consigliate dalla piattaforma come riferimento.",
+      },
+    ],
   },
 };
 

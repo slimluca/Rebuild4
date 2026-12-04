@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ModelCardImage } from "@/components/ModelCardImage";
 import { DiscoveryControls, type DiscoveryItem } from "@/components/DiscoveryControls";
 import { LocalChecklist } from "@/components/LocalChecklist";
-import { isCreatorGuideSlug, type GuidePage, type GuideSection, type LiveModel } from "@/lib/site";
+import { guidePages, isCreatorGuideSlug, type GuidePage, type GuideSection, type LiveModel } from "@/lib/site";
 import type { ModelCategory } from "@/lib/model-categories";
 import { categories } from "@/lib/model-categories";
 import { categoryInfoSections, guideInfoSections, type InfoSectionContent } from "@/lib/info-sections";
@@ -937,6 +937,16 @@ function GuideNav({ sections }: { sections: GuideSection[] }) {
   );
 }
 
+const relatedCreatorGuides: Record<string, string[]> = {
+  academy: ["diventare-webcam-model", "privacy-webcam-model", "attrezzatura-webcam-model"],
+  "diventare-webcam-model": ["privacy-webcam-model", "attrezzatura-webcam-model", "guadagni-webcam-model"],
+  "diventare-camgirl": ["privacy-webcam-model", "attrezzatura-webcam-model", "lavorare-in-webcam"],
+  "lavorare-in-webcam": ["privacy-webcam-model", "attrezzatura-webcam-model", "guadagni-webcam-model"],
+  "guadagni-webcam-model": ["lavorare-in-webcam", "attrezzatura-webcam-model"],
+  "privacy-webcam-model": ["lavorare-in-webcam", "attrezzatura-webcam-model"],
+  "attrezzatura-webcam-model": ["privacy-webcam-model", "lavorare-in-webcam", "guadagni-webcam-model"],
+};
+
 export function GuideTemplate({ page }: { page: GuidePage }) {
   const isAcademy = page.slug === "academy";
   const isCreatorGuide = isCreatorGuideSlug(page.slug);
@@ -959,6 +969,7 @@ export function GuideTemplate({ page }: { page: GuidePage }) {
   const heroSecondary = creatorHeroSecondary[page.slug];
   const heroPrimaryHref = isCreatorGuide && creatorTrack ? `/go/model-signup?track=${creatorTrack}` : primaryHref;
   const heroPrimaryLabel = isCreatorGuide ? "Apri il tuo profilo" : page.ctaLabel;
+  const relatedGuides = relatedCreatorGuides[page.slug] ?? [];
   const showHeroActions = isCreatorGuide || Boolean(page.ctaHref && page.ctaLabel);
 
   return (
@@ -1053,7 +1064,17 @@ export function GuideTemplate({ page }: { page: GuidePage }) {
           </div>
         </section>
       ) : null}
-      {page.faqs ? <FaqSection faqs={page.faqs.slice(0, isAcademy ? 6 : 4)} /> : null}
+      {page.faqs?.length ? <FaqSection faqs={page.faqs} /> : null}
+      {relatedGuides.length ? (
+        <nav className="guide-sources" aria-labelledby="related-guides-title">
+          <h2 id="related-guides-title">Guide correlate</h2>
+          <div>
+            {relatedGuides.map((slug) => (
+              <Link href={`/${slug}/`} key={slug}>{guidePages[slug].title}</Link>
+            ))}
+          </div>
+        </nav>
+      ) : null}
       {isCreatorGuide && creatorTrack ? <CreatorFinalCta slug={page.slug} track={creatorTrack} /> : <FinalCta />}
     </main>
   );
