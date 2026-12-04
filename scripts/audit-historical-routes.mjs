@@ -7,7 +7,7 @@ const statuses = {};
 
 for (const language of languages) {
   const response = await fetch(new URL(`/${language}/`, baseUrl), { redirect: "manual" });
-  assert(response.status < 500, `/${language}/ returned ${response.status}`);
+  assert.equal(response.status, 410, `Retired route /${language}/ should return 410`);
   statuses[response.status] = (statuses[response.status] || 0) + 1;
 }
 
@@ -17,7 +17,13 @@ assert.equal(new URL(trailing.headers.get("location"), baseUrl).pathname, "/mode
 assert.equal((await fetch(new URL("/modelle-hd/", baseUrl), { redirect: "manual" })).status, 200);
 
 function responseHeaders(host, protocol) {
-  return execFileSync("curl.exe", ["-s", "-o", "NUL", "-D", "-", "-H", `Host: ${host}`, "-H", `X-Forwarded-Proto: ${protocol}`, `${baseUrl}/`], { encoding: "utf8" });
+  const nullDevice = process.platform === "win32" ? "NUL" : "/dev/null";
+  return execFileSync(
+    "curl",
+    ["--silent", "--show-error", "--max-time", "10", "--output", nullDevice, "--dump-header", "-",
+      "--header", `Host: ${host}`, "--header", `X-Forwarded-Proto: ${protocol}`, `${baseUrl}/`],
+    { encoding: "utf8" }
+  );
 }
 
 for (const headers of [responseHeaders("modellewebcam.com", "http"), responseHeaders("www.modellewebcam.com", "https")]) {

@@ -84,15 +84,6 @@ const homeCategorySlugs = [
   "modelle-tattoo",
 ];
 
-const strategicCategorySlugs = new Set([
-  "modelle-webcam",
-  "modelle-hd",
-  "nuove-modelle-webcam",
-  "modelle-tattoo",
-  "modelle-prosperose",
-  "modelle-italiane",
-]);
-
 const creatorNextGuides: Record<string, { href: string; label: string }> = {
   "diventare-webcam-model": { href: "/privacy-webcam-model/", label: "Prepara la privacy" },
   "diventare-camgirl": { href: "/attrezzatura-webcam-model/", label: "Prepara lo studio" },
@@ -255,7 +246,7 @@ export function CategoryChips({
   const items: DiscoveryItem[] = visibleCategories.map((category) => ({
     href: category.canonicalPath === "/modelle-online-ora/" ? "/modelle-webcam/#online" : category.canonicalPath,
     label: categoryLabel(category),
-    strategic: strategicCategorySlugs.has(category.slug) || category.slug === "modelle-online-ora",
+    strategic: category.seoIndexable || category.slug === "modelle-online-ora",
     active: category.slug === activeSlug,
   }));
 
@@ -268,7 +259,7 @@ export function CategoryGroupPanel({ activeSlug, compact = false }: { activeSlug
     items: categoriesFromSlugs(group.slugs).map((category) => ({
       href: category.canonicalPath === "/modelle-online-ora/" ? "/modelle-webcam/#online" : category.canonicalPath,
       label: categoryLabel(category),
-      strategic: strategicCategorySlugs.has(category.slug) || category.slug === "modelle-online-ora",
+      strategic: category.seoIndexable || category.slug === "modelle-online-ora",
       active: category.slug === activeSlug,
     })),
   }));

@@ -562,6 +562,10 @@ main {
   margin-top: 18px;
 }
 
+.model-discovery {
+  scroll-margin-top: 135px;
+}
+
 .discovery-head,
 .section-title {
   display: flex;

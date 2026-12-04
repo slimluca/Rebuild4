@@ -11,6 +11,7 @@ import {
   ModelDiscovery,
   PlatformTabs,
 } from "@/components/Sections";
+import { getModelsByCategory } from "@/lib/model-categories";
 import { homeInfoSection } from "@/lib/info-sections";
 import { breadcrumbSchema, getLiveModels, getVisitorGeoFromHeaders } from "@/lib/site";
 
@@ -31,7 +32,13 @@ export const metadata: Metadata = {
 
 export default async function Home() {
   const visitorGeo = getVisitorGeoFromHeaders(await headers());
-  const models = await getLiveModels(80, visitorGeo.country, visitorGeo.region, { gender: "f", clientIp: visitorGeo.clientIp });
+  const models = getModelsByCategory(
+    "modelle-webcam",
+    await getLiveModels(80, visitorGeo.country, visitorGeo.region, {
+      gender: "f",
+      clientIp: visitorGeo.clientIp,
+    })
+  );
 
   return (
     <ViewerShell>

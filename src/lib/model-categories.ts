@@ -28,10 +28,10 @@ const categorySeo: Record<string, { title: string; h1: string; description: stri
     intro: "Questa selezione raccoglie le stanze che la piattaforma segnala in alta definizione. La qualità effettiva dipende anche dalla connessione e dalle impostazioni del lettore. Se una diretta si interrompe o la stanza chiude, torna all’elenco per vedere quali profili sono ancora disponibili.",
   },
   "nuove-modelle-webcam": {
-    title: "Nuove modelle webcam online con profili recenti",
+    title: "Nuove modelle webcam: profili recenti online",
     h1: "Nuove modelle webcam online",
-    description: "Scopri nuove modelle webcam segnalate come recenti, con anteprime disponibili e accesso rapido alle stanze attive durante la giornata.",
-    intro: "Trova profili segnalati come recenti e consulta le anteprime disponibili mentre le stanze sono attive.",
+    description: "Sfoglia i profili che la piattaforma contrassegna come nuovi. Controlla le anteprime delle stanze attive e il loro stato prima di entrare.",
+    intro: "Qui compaiono le stanze attive dei profili contrassegnati come nuovi dalla piattaforma. La selezione cambia quando terminano le dirette o quando il profilo perde l’indicazione di novità.",
   },
   "modelle-popolari": {
     title: "Modelle webcam popolari online con stanze attive",
@@ -46,10 +46,10 @@ const categorySeo: Record<string, { title: string; h1: string; description: stri
     intro: "Qui trovi una panoramica delle stanze webcam attive. Usa le categorie per restringere la ricerca: la sezione HD raccoglie le dirette segnalate in alta definizione, mentre la sezione Nuove mette in evidenza i profili indicati come recenti. La disponibilità cambia nel corso della giornata.",
   },
   "modelle-italiane": {
-    title: "Modelle webcam italiane online e camgirl in italiano",
+    title: "Modelle webcam italiane e stanze in italiano",
     h1: "Modelle webcam italiane online",
-    description: "Trova modelle webcam italiane e camgirl che indicano Italia o lingua italiana nelle informazioni disponibili della stanza live.",
-    intro: "Trova stanze che indicano l'Italia o la lingua italiana e verifica la disponibilità corrente dalle anteprime live.",
+    description: "Consulta le stanze webcam che indicano l’Italia come paese o l’italiano tra le lingue parlate. La disponibilità delle dirette può cambiare.",
+    intro: "Questa selezione usa il paese, la località o la lingua indicati nella scheda. Una stanza associata all’Italia può trasmettere in un’altra lingua: controlla l’indicazione disponibile prima di aprirla.",
   },
   "modelle-asiatiche": {
     title: "Modelle webcam asiatiche online con profili live",
@@ -88,10 +88,10 @@ const categorySeo: Record<string, { title: string; h1: string; description: stri
     intro: "Scopri profili che indicano capelli rossi e consulta le anteprime disponibili mentre le stanze sono online.",
   },
   "modelle-tattoo": {
-    title: "Modelle tattoo webcam online con profili live",
+    title: "Modelle webcam con tatuaggi: stanze live",
     h1: "Modelle tattoo webcam online",
-    description: "Scopri modelle tattoo webcam online quando la stanza indica tatuaggi, con anteprime live e profili che cambiano secondo la disponibilità.",
-    intro: "Scopri profili che indicano tatuaggi e confronta le stanze live disponibili senza attribuire caratteristiche non dichiarate.",
+    description: "Sfoglia le stanze webcam che segnalano tatuaggi nelle loro etichette. Consulta le anteprime e verifica quali profili sono online.",
+    intro: "La selezione usa le etichette pubblicate nelle stanze per individuare i profili che segnalano tatuaggi. L’elenco segue la disponibilità delle dirette.",
   },
   "modelle-curvy": {
     title: "Modelle curvy webcam online con profili live",
@@ -100,9 +100,9 @@ const categorySeo: Record<string, { title: string; h1: string; description: stri
     intro: "Esplora profili associati alla categoria curvy e scegli tra le anteprime delle stanze attive durante la visita.",
   },
   "modelle-prosperose": {
-    title: "Modelle prosperose webcam online con profili live",
+    title: "Modelle prosperose webcam: stanze online",
     h1: "Modelle prosperose webcam online",
-    description: "Sfoglia modelle prosperose webcam online in una selezione rispettosa basata sulle indicazioni del profilo e sulla disponibilità live.",
+    description: "Consulta le stanze che usano le etichette della categoria prosperose e guarda le anteprime disponibili al momento della visita.",
     intro: "Sfoglia una selezione rispettosa di profili che indicano questa categoria e verifica quali stanze sono disponibili ora.",
   },
   "modelle-lingerie": {
@@ -193,15 +193,18 @@ function anyMatches(model: LiveModel, terms: string[]): boolean {
 }
 
 function isFemale(model: LiveModel): boolean {
-  return fieldMatches([model.gender], ["f", "female"]);
+  const gender = normalizeToken(model.gender ?? "");
+  return gender === "f" || gender === "female";
 }
 
 function isCouple(model: LiveModel): boolean {
-  return fieldMatches([model.gender], ["c", "couple"]);
+  const gender = normalizeToken(model.gender ?? "");
+  return gender === "c" || gender === "couple";
 }
 
 function isTrans(model: LiveModel): boolean {
-  return fieldMatches([model.gender], ["t", "trans"]);
+  const gender = normalizeToken(model.gender ?? "");
+  return gender === "t" || gender === "trans";
 }
 
 function isOnline(model: LiveModel): boolean {
@@ -232,10 +235,22 @@ function popular(model: LiveModel): boolean {
   return (model.numUsers ?? 0) >= 150 || (model.numFollowers ?? 0) >= 10000;
 }
 
+function words(value: string | undefined): string {
+  return normalizeToken(value).replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+}
+
+function hasPhrase(value: string | undefined, term: string): boolean {
+  return ` ${words(value)} `.includes(` ${words(term)} `);
+}
+
 function countryOrLanguage(countryTerms: string[], languageTerms: string[]): (model: LiveModel) => boolean {
   return (model) =>
-    fieldMatches([model.country, model.location], countryTerms) ||
-    fieldMatches([model.language, ...(model.spokenLanguages ?? []), ...model.languages], languageTerms);
+    countryTerms.some((term) =>
+      words(model.country) === words(term) || (term.length > 2 && hasPhrase(model.location, term))
+    ) ||
+    [model.language, ...(model.spokenLanguages ?? []), ...model.languages].some((language) =>
+      languageTerms.some((term) => hasPhrase(language, term))
+    );
 }
 
 function makeCategory(input: CategoryInput): ModelCategory {

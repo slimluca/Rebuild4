@@ -203,7 +203,8 @@ export async function getLiveModels(
     },
     options
   );
-  return filterModelsForVisitorCountry(result.models, visitorCountryCode, visitorRegionCode);
+  const onlineModels = result.models.filter((model) => model.isOnline !== false);
+  return filterModelsForVisitorCountry(onlineModels, visitorCountryCode, visitorRegionCode);
 }
 
 export async function getModelRedirectUrl(

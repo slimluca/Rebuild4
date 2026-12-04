@@ -4,6 +4,7 @@ import { FEED_REVALIDATE_SECONDS } from "@/lib/model-providers/types";
 
 const CHATURBATE_DEFAULT_BASE_URL = "https://chaturbate.com/api/public/affiliates/onlinerooms/";
 const CHATURBATE_ONLINE_SHOWS = ["public", "private", "group"];
+const FEED_TIMEOUT_MS = 5_000;
 
 function asRecord(value: unknown): RawModelRecord | undefined {
   return value && typeof value === "object" && !Array.isArray(value) ? (value as RawModelRecord) : undefined;
@@ -112,7 +113,12 @@ export function buildChaturbateFeedUrl(request: ModelFeedRequest = {}): { url?: 
   const wm = process.env.CHATURBATE_WM;
   if (!wm) return { missingEnv: ["CHATURBATE_WM"] };
 
-  const url = new URL(process.env.CHATURBATE_API_BASE_URL || CHATURBATE_DEFAULT_BASE_URL);
+  let url: URL;
+  try {
+    url = new URL(process.env.CHATURBATE_API_BASE_URL || CHATURBATE_DEFAULT_BASE_URL);
+  } catch {
+    return { missingEnv: ["CHATURBATE_API_BASE_URL"] };
+  }
   const params = url.searchParams;
   params.set("wm", wm);
   params.set("client_ip", request.clientIp || "request_ip");
@@ -209,7 +215,10 @@ export const chaturbateProvider: ModelProvider = {
     }
 
     try {
-      const response = await fetch(built.url, { next: { revalidate: FEED_REVALIDATE_SECONDS } });
+      const response = await fetch(built.url, {
+        next: { revalidate: FEED_REVALIDATE_SECONDS },
+        signal: AbortSignal.timeout(FEED_TIMEOUT_MS),
+      });
       if (!response.ok) {
         return {
           provider: "chaturbate",
@@ -242,6 +251,6 @@ export const chaturbateProvider: ModelProvider = {
   },
   async getRedirectUrl(id: string, request: ModelFeedRequest): Promise<string | undefined> {
     const result = await this.getModels({ ...request, limit: request.limit ?? Number(process.env.CHATURBATE_LIMIT || 100) });
-    return result.models.find((model) => model.performerId === id || model.id === id)?.chatRoomUrl;
+    return result.models.find((model) => model.isOnline && (model.performerId === id || model.id === id))?.chatRoomUrl;
   },
 };
